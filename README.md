@@ -7,7 +7,7 @@ brew install catchmeif404/tap/infrawalk
 infrawalk demo
 ```
 
-If Homebrew asks for confirmation, review [the formula](Formula/infrawalk.rb) before trusting it.
+If Homebrew asks for confirmation, review [the cask](Casks/infrawalk.rb) before trusting it.
 The package includes the CLI, a local 3D demo, and collectors for Cloudflare, Supabase and Railway. AWS is built in.
 
 ```sh
