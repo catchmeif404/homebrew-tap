@@ -1,0 +1,36 @@
+name: Build Homebrew bottles
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bottle:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@master
+      - name: Package and test the tagged CLI
+        run: |
+          brew tap catchmeif404/tap
+          brew trust --formula catchmeif404/tap/infrawalk
+          brew install --build-bottle catchmeif404/tap/infrawalk
+          brew test catchmeif404/tap/infrawalk
+          infrawalk --version
+          mkdir -p "$RUNNER_TEMP/bottles"
+          cd "$RUNNER_TEMP/bottles"
+          brew bottle --json --no-rebuild catchmeif404/tap/infrawalk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bottle-${{ matrix.runner }}
+          path: ${{ runner.temp }}/bottles/*
+          if-no-files-found: error
