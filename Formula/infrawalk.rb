@@ -4,6 +4,14 @@ class Infrawalk < Formula
   version "0.2.0"
   license "Apache-2.0"
 
+  bottle do
+    root_url "https://github.com/catchmeif404/homebrew-tap/releases/download/infrawalk-0.2.0"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "9294688f92161a7ce68004037425b228b18b85e172a07d0d947c75f09a794f22"
+    sha256 cellar: :any_skip_relocation, sequoia:        "b077e0cad6f9faf0178c77353957d1293fb8cb12707c072810cbdf017d3b11cd"
+    sha256 cellar: :any_skip_relocation, arm64_linux:    "b3b2a95238df5e4b70869ccd7fbcc76e7bedd65528e937774a77094a55e0a4e0"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:   "3e65d02a3614fb2b4f5d479d3a3f598d98a790f616a586d37f89dc1f6c9fac51"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/catchmeif404/infrawalk/releases/download/v#{version}/infrawalk_#{version}_darwin_arm64.tar.gz"
