@@ -22,6 +22,10 @@ jobs:
       - name: Package and test the tagged CLI
         run: |
           brew tap catchmeif404/tap
+          tap_root="$(brew --repo catchmeif404/tap)"
+          git -C "$tap_root" fetch --depth=1 origin "$GITHUB_SHA"
+          git -C "$tap_root" checkout --detach "$GITHUB_SHA"
+          test "$(git -C "$tap_root" rev-parse HEAD)" = "$GITHUB_SHA"
           brew trust --formula catchmeif404/tap/infrawalk
           brew install --build-bottle catchmeif404/tap/infrawalk
           brew test catchmeif404/tap/infrawalk
