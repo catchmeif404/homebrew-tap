@@ -1,38 +1,30 @@
 class Infrawalk < Formula
   desc "Explore cloud infrastructure and dependencies on a local 3D map"
   homepage "https://github.com/catchmeif404/infrawalk"
-  version "0.2.0"
+  version "0.3.0"
   license "Apache-2.0"
-
-  bottle do
-    root_url "https://github.com/catchmeif404/homebrew-tap/releases/download/infrawalk-0.2.0"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia:  "9294688f92161a7ce68004037425b228b18b85e172a07d0d947c75f09a794f22"
-    sha256 cellar: :any_skip_relocation, sequoia:        "b077e0cad6f9faf0178c77353957d1293fb8cb12707c072810cbdf017d3b11cd"
-    sha256 cellar: :any_skip_relocation, arm64_linux:    "b3b2a95238df5e4b70869ccd7fbcc76e7bedd65528e937774a77094a55e0a4e0"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:   "3e65d02a3614fb2b4f5d479d3a3f598d98a790f616a586d37f89dc1f6c9fac51"
-  end
 
   on_macos do
     on_arm do
       url "https://github.com/catchmeif404/infrawalk/releases/download/v#{version}/infrawalk_#{version}_darwin_arm64.tar.gz"
-      sha256 "ebe1ccffc2f9f24c033a56402f00498f1e7dffa2043ec49cac8770307c8dafb2"
+      sha256 "a180b87fee36f6782c4a794fbd0ca5750f9dbb18ad9146d2250251879588a2cc"
     end
 
     on_intel do
       url "https://github.com/catchmeif404/infrawalk/releases/download/v#{version}/infrawalk_#{version}_darwin_amd64.tar.gz"
-      sha256 "eb3e1742fa5df38d6e8edb48e0ecf0e86b5845fa7df3800cc472144abf285803"
+      sha256 "8fac7ba96f20890a09f1b817f0fa994e312e4b8479daed0c06b14629c3c62dfd"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/catchmeif404/infrawalk/releases/download/v#{version}/infrawalk_#{version}_linux_arm64.tar.gz"
-      sha256 "17fed8d7c7653232a7d7365805c29a07801a110927764587215afa382bfb2d98"
+      sha256 "9514a61a773ab0bd9af138fd9cf7b183cf8f85886120fc66ebe3f76b24a19e1c"
     end
 
     on_intel do
       url "https://github.com/catchmeif404/infrawalk/releases/download/v#{version}/infrawalk_#{version}_linux_amd64.tar.gz"
-      sha256 "ec994c370e94a612d2ef3ff0a133b229caeeb5fb71f835e7ccd55b2b0d9be484"
+      sha256 "06cf4280cfdcf1f50f01616b0a9209150ca0222fb35a445fbd8acc6b6a83528d"
     end
   end
 
